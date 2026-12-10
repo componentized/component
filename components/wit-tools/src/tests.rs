@@ -158,8 +158,12 @@ fn component_with_deps(deps: &[&str], wit: &str, world: &str) -> Vec<u8> {
     let world = resolve
         .select_world(&[package_id], Some(world))
         .expect("world exists");
-    let mut module =
-        wit_component::dummy_module(&resolve, world, wit_parser::ManglingAndAbi::Standard32);
+    let mut module = wit_component::dummy_module(
+        &resolve,
+        world,
+        wit_parser::ManglingAndAbi::Standard32,
+        wit_component::IndexType::I32,
+    );
     wit_component::embed_component_metadata(
         &mut module,
         &resolve,
@@ -895,8 +899,12 @@ fn core_module_with_component_metadata() {
     let world = resolve
         .select_world(&[package_id], Some("hello"))
         .expect("world exists");
-    let mut module =
-        wit_component::dummy_module(&resolve, world, wit_parser::ManglingAndAbi::Standard32);
+    let mut module = wit_component::dummy_module(
+        &resolve,
+        world,
+        wit_parser::ManglingAndAbi::Standard32,
+        wit_component::IndexType::I32,
+    );
     wit_component::embed_component_metadata(
         &mut module,
         &resolve,
